@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page | University of Swat</title>
+    <link rel="icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-xl py-2" aria-label="Main">
+            <div class="container">
+                <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="University of Swat crest"
+                        width="50" height="50"><span class="name">University of Swat</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><span
+                        class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-xl-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                        <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                        <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                        <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                    <div class="uos-search-wrap ms-xl-3" role="search">
+                        <div class="uos-search-box">
+                            <svg class="uos-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            <input type="search" class="uos-search-input" placeholder="Search pages, courses..."
+                                aria-label="Search website" autocomplete="off">
+                            <button type="button" class="uos-search-clear" aria-label="Clear search" hidden>&times;</button>
+                            <span class="uos-search-kbd" aria-hidden="true">/</span>
+                        </div>
+                        <div class="uos-search-dropdown" hidden></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="py-5">
+        <div class="container" id="custom-page-root">
+            <div class="text-center py-5 text-secondary">Loading page...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="legal d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; 2026 University of Swat</span>
+                <a href="dashboard.html" style="color:#E7F5E9;">Open CMS Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/cms-runtime.js"></script>
+    <script src="assets/js/site-search.js"></script>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var slug = (params.get('slug') || '').trim().toLowerCase();
+            var root = document.getElementById('custom-page-root');
+            try {
+                var pages = JSON.parse(localStorage.getItem('uos_cms_pages') || '[]');
+                var page = pages.find(function (p) { return (p.slug || '').toLowerCase() === slug; });
+                if (page) {
+                    document.title = page.title + ' | University of Swat';
+                    root.innerHTML =
+                        '<div class="mb-4">' +
+                        '<span class="eyebrow">/' + page.slug + '</span>' +
+                        '<h1 class="display-5 fw-bold" style="color:var(--g)">' + page.title + '</h1>' +
+                        (page.description ? '<p class="lead text-secondary">' + page.description + '</p>' : '') +
+                        '</div>' +
+                        '<div class="custom-page-body">' + (page.html || '') + '</div>';
+                } else {
+                    root.innerHTML = '<div class="text-center py-5"><h2>Page not found</h2><p class="text-secondary">Create or publish this slug from the <a href="dashboard.html">Dashboard</a>.</p></div>';
+                }
+            } catch (e) {
+                root.innerHTML = '<p class="text-danger">Could not load custom page.</p>';
+            }
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visual Website Dashboard | University of Swat</title>
+    <link rel="icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body class="studio-body">
+    <header class="studio-topbar">
+        <a class="studio-brand" href="index.html">
+            <img src="assets/img/logo.png" alt="UoS Logo">
+            <span>UoS Visual Studio</span>
+            <span class="studio-badge">CMS + Builder</span>
+        </a>
+
+        <div class="uos-search-wrap" role="search">
+            <div class="uos-search-box">
+                <svg class="uos-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input type="search" class="uos-search-input" placeholder="Search pages, sections..."
+                    aria-label="Search website" autocomplete="off">
+                <button type="button" class="uos-search-clear" aria-label="Clear search" hidden>&times;</button>
+                <span class="uos-search-kbd">/</span>
+            </div>
+            <div class="uos-search-dropdown" hidden></div>
+        </div>
+
+        <div class="studio-viewports" role="group" aria-label="Responsive Preview">
+            <button type="button" class="vp-btn active" data-vp="desktop">Desktop</button>
+            <button type="button" class="vp-btn" data-vp="tablet">Tablet</button>
+            <button type="button" class="vp-btn" data-vp="mobile">Mobile</button>
+        </div>
+
+        <div class="studio-actions">
+            <button type="button" class="s-btn" id="btnRefreshPreview">Refresh</button>
+            <button type="button" class="s-btn s-btn-gold" id="btnExportHtml">Export HTML</button>
+            <button type="button" class="s-btn" id="btnExportJson">Backup JSON</button>
+            <label class="s-btn mb-0" style="cursor:pointer;">
+                Import JSON <input type="file" id="importJsonInput" accept=".json" hidden>
+            </label>
+            <a class="s-btn s-btn-primary" href="index.html" target="_blank">Open Site ↗</a>
+            <button type="button" class="s-btn s-btn-danger" id="btnResetAll">Reset</button>
+        </div>
+    </header>
+
+    <div class="studio-workspace">
+        <aside class="studio-sidebar">
+            <div class="studio-tabs" role="tablist">
+                <button type="button" class="studio-tab active" data-tab="sections">Sections</button>
+                <button type="button" class="studio-tab" data-tab="editor">Editor</button>
+                <button type="button" class="studio-tab" data-tab="pages">Pages</button>
+                <button type="button" class="studio-tab" data-tab="media">Media</button>
+                <button type="button" class="studio-tab" data-tab="design">Theme</button>
+            </div>
+
+            <div class="studio-panel-body">
+                <!-- 1. SECTIONS TAB -->
+                <div class="studio-pane active" id="pane-sections">
+                    <div class="studio-card">
+                        <h4>Add Reusable Block / Template</h4>
+                        <div class="template-grid">
+                            <button type="button" class="template-btn" data-tpl="hero">
+                                <strong>+ Hero Banner</strong><span>Headline, subtitle &amp; CTA</span>
+                            </button>
+                            <button type="button" class="template-btn" data-tpl="gallery">
+                                <strong>+ Photo Gallery</strong><span>3-column campus cards</span>
+                            </button>
+                            <button type="button" class="template-btn" data-tpl="testimonials">
+                                <strong>+ Testimonials</strong><span>Student &amp; faculty quotes</span>
+                            </button>
+                            <button type="button" class="template-btn" data-tpl="pricing">
+                                <strong>+ Fee / Plans</strong><span>Program fee cards</span>
+                            </button>
+                            <button type="button" class="template-btn" data-tpl="cta">
+                                <strong>+ Call to Action</strong><span>Admissions banner</span>
+                            </button>
+                            <button type="button" class="template-btn" data-tpl="video">
+                                <strong>+ Video Block</strong><span>Embedded YouTube section</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="studio-card">
+                        <h4>Homepage Sections (Drag &amp; Drop)</h4>
+                        <p style="font-size:0.74rem;color:var(--studio-muted);margin-bottom:10px;">
+                            Drag to reorder, toggle visibility, set responsive rules (D/T/M) or scroll animations.
+                        </p>
+                        <div id="sectionsList"></div>
+                    </div>
+                </div>
+
+                <!-- 2. VISUAL EDITOR TAB -->
+                <div class="studio-pane" id="pane-editor">
+                    <div class="studio-card">
+                        <h4>Visual Click-to-Edit</h4>
+                        <p id="selectedElInfo" style="font-size:0.78rem;color:var(--studio-muted);margin-bottom:8px;">
+                            Click any heading, paragraph, button, link, or image inside the Live Preview on the right to edit it directly.
+                        </p>
+                        <div id="elementEditorForm" hidden>
+                            <label class="studio-label">Rich Text / Content</label>
+                            <div class="rte-toolbar">
+                                <button type="button" class="mini-btn" data-cmd="bold"><b>B</b></button>
+                                <button type="button" class="mini-btn" data-cmd="italic"><i>I</i></button>
+                                <button type="button" class="mini-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+                                <button type="button" class="mini-btn" data-cmd="formatBlock" data-val="H3">H3</button>
+                                <button type="button" class="mini-btn" data-cmd="insertUnorderedList">• List</button>
+                                <button type="button" class="mini-btn" id="btnRteLink">Link</button>
+                                <button type="button" class="mini-btn" id="btnRteVideo">+ Video</button>
+                            </div>
+                            <div class="rte-editor" id="elRichEditor" contenteditable="true"></div>
+
+                            <div id="elLinkGroup" hidden>
+                                <label class="studio-label">Button / Link URL</label>
+                                <input type="text" class="studio-input" id="elHrefInput" placeholder="https://... or admissions.html">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="studio-label">Button BG</label>
+                                        <input type="color" class="studio-input" id="elBtnBg" style="height:36px;padding:2px;">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="studio-label">Text Color</label>
+                                        <input type="color" class="studio-input" id="elBtnColor" style="height:36px;padding:2px;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="elImageGroup" hidden>
+                                <label class="studio-label">Image Source URL</label>
+                                <input type="text" class="studio-input" id="elSrcInput">
+                                <div class="d-flex gap-2 mb-2">
+                                    <label class="s-btn mb-0" style="cursor:pointer;">
+                                        Upload &amp; Replace <input type="file" id="quickImgUpload" accept="image/*" hidden>
+                                    </label>
+                                    <button type="button" class="s-btn" id="btnPickFromMedia">Pick from Library</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="s-btn s-btn-primary w-100 justify-content-center" id="btnApplyElEdit">
+                                Apply Element Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. PAGES TAB -->
+                <div class="studio-pane" id="pane-pages">
+                    <div class="studio-card">
+                        <h4>Create New Page (with URL Slug)</h4>
+                        <label class="studio-label">Page Title</label>
+                        <input type="text" class="studio-input" id="newPageTitle" placeholder="e.g. Scholarships &amp; Aid">
+                        <label class="studio-label">URL Slug</label>
+                        <input type="text" class="studio-input" id="newPageSlug" placeholder="e.g. scholarships">
+                        <label class="studio-label">Short Description (for Search)</label>
+                        <input type="text" class="studio-input" id="newPageDesc" placeholder="Merit &amp; need-based scholarships...">
+                        <label class="studio-label">Page Content (Rich Text)</label>
+                        <div class="rte-toolbar">
+                            <button type="button" class="mini-btn" data-pcmd="bold"><b>B</b></button>
+                            <button type="button" class="mini-btn" data-pcmd="italic"><i>I</i></button>
+                            <button type="button" class="mini-btn" data-pcmd="formatBlock" data-pval="H2">H2</button>
+                            <button type="button" class="mini-btn" data-pcmd="insertUnorderedList">• List</button>
+                        </div>
+                        <div class="rte-editor" id="newPageEditor" contenteditable="true">
+                            <h2>Page Heading</h2><p>Write your page content here...</p>
+                        </div>
+                        <button type="button" class="s-btn s-btn-primary w-100 justify-content-center" id="btnSaveNewPage">
+                            Save &amp; Publish Page
+                        </button>
+                    </div>
+                    <div class="studio-card">
+                        <h4>Custom Pages</h4>
+                        <div id="customPagesList"></div>
+                    </div>
+                </div>
+
+                <!-- 4. MEDIA LIBRARY TAB -->
+                <div class="studio-pane" id="pane-media">
+                    <div class="studio-card">
+                        <h4>Upload Image (Auto-Compress &amp; Crop)</h4>
+                        <label class="studio-label">Folder</label>
+                        <select class="studio-select" id="mediaFolderSelect">
+                            <option value="Campus">Campus</option>
+                            <option value="Departments">Departments</option>
+                            <option value="Events">Events</option>
+                            <option value="General">General</option>
+                        </select>
+                        <label class="s-btn s-btn-primary w-100 justify-content-center" style="cursor:pointer;">
+                            + Upload Image(s) <input type="file" id="mediaUploadInput" accept="image/*" multiple hidden>
+                        </label>
+                    </div>
+
+                    <div class="studio-card">
+                        <h4>Media Library</h4>
+                        <div class="d-flex gap-2 mb-2">
+                            <input type="search" class="studio-input mb-0" id="mediaSearchInput" placeholder="Search media...">
+                            <select class="studio-select mb-0" id="mediaFilterFolder" style="width:120px;">
+                                <option value="all">All Folders</option>
+                                <option value="Campus">Campus</option>
+                                <option value="Departments">Departments</option>
+                                <option value="Events">Events</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                        <div class="media-grid" id="mediaGrid"></div>
+                    </div>
+                </div>
+
+                <!-- 5. DESIGN & THEMES TAB -->
+                <div class="studio-pane" id="pane-design">
+                    <div class="studio-card">
+                        <h4>Mode &amp; Saved Themes</h4>
+                        <div class="d-flex gap-2 mb-2">
+                            <button type="button" class="s-btn flex-fill justify-content-center" id="btnToggleDark">
+                                Toggle Dark / Light Mode
+                            </button>
+                        </div>
+                        <label class="studio-label">Saved Themes</label>
+                        <div id="savedThemesList" class="d-flex flex-wrap gap-2 mb-2"></div>
+                        <div class="d-flex gap-2">
+                            <input type="text" class="studio-input mb-0" id="newThemeName" placeholder="Theme name...">
+                            <button type="button" class="s-btn s-btn-primary" id="btnSaveTheme">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="studio-card">
+                        <h4>Colors</h4>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="studio-label">Primary Color</label>
+                                <input type="color" class="studio-input" id="themePrimary" value="#0F4D24" style="height:38px;padding:2px;">
+                            </div>
+                            <div class="col-6">
+                                <label class="studio-label">Gold Accent</label>
+                                <input type="color" class="studio-input" id="themeGold" value="#FACC15" style="height:38px;padding:2px;">
+                            </div>
+                            <div class="col-6">
+                                <label class="studio-label">Page Background</label>
+                                <input type="color" class="studio-input" id="themeBg" value="#FFFFFF" style="height:38px;padding:2px;">
+                            </div>
+                            <div class="col-6">
+                                <label class="studio-label">Text Color</label>
+                                <input type="color" class="studio-input" id="themeText" value="#0F172A" style="height:38px;padding:2px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="studio-card">
+                        <h4>Typography &amp; Spacing</h4>
+                        <label class="studio-label">Font Family</label>
+                        <select class="studio-select" id="themeFont">
+                            <option value="Inter">Inter (Clean Modern)</option>
+                            <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                            <option value="Cinzel">Cinzel (Classic Academic)</option>
+                            <option value="Georgia">Georgia (Editorial Serif)</option>
+                        </select>
+                        <label class="studio-label">Base Font Size: <span id="fontSizeVal">16px</span></label>
+                        <input type="range" class="form-range mb-2" id="themeFontSize" min="13" max="20" value="16">
+                        <label class="studio-label">Line Height: <span id="lineHeightVal">1.5</span></label>
+                        <input type="range" class="form-range mb-3" id="themeLineHeight" min="1.2" max="2.0" step="0.05" value="1.5">
+                        <button type="button" class="s-btn s-btn-primary w-100 justify-content-center" id="btnApplyTheme">
+                            Apply Theme Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="studio-preview-area">
+            <div class="preview-frame-shell" id="previewShell">
+                <iframe class="preview-iframe" id="previewIframe" src="index.html?cms_edit=1"
+                    title="Live Website Preview"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Crop Modal -->
+    <div class="crop-modal-backdrop" id="cropModal">
+        <div class="crop-modal">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="m-0 text-white">Crop &amp; Compress Image</h5>
+                <button type="button" class="mini-btn" id="btnCloseCrop">&times;</button>
+            </div>
+            <div class="crop-canvas-wrap">
+                <canvas id="cropCanvas"></canvas>
+            </div>
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <div class="d-flex gap-2">
+                    <button type="button" class="mini-btn" data-aspect="free">Free</button>
+                    <button type="button" class="mini-btn" data-aspect="16:9">16:9</button>
+                    <button type="button" class="mini-btn" data-aspect="4:3">4:3</button>
+                    <button type="button" class="mini-btn" data-aspect="1:1">1:1</button>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="s-btn s-btn-primary" id="btnSaveCrop">Save Cropped Image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="studio-toast" id="studioToast"></div>
+
+    <script src="assets/js/cms-runtime.js"></script>
+    <script src="assets/js/site-search.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>
