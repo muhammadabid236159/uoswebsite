@@ -18,12 +18,15 @@
         playsinline: 1,
         rel: 0,
         start: 17,
-        end: 55,
         origin: window.location.origin
       },
       events: {
         onReady: (event) => {
           event.target.mute();
+          if (typeof event.target.getCurrentTime === 'function' && event.target.getCurrentTime() < 17) {
+            event.target.seekTo(17, true);
+          }
+          event.target.playVideo();
         },
         onStateChange: (event) => {
           if (event.data === window.YT.PlayerState.ENDED) {
